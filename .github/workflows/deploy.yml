@@ -1,4 +1,5 @@
 # Tests, builds and publishes the game on GitHub Pages at every push to main.
+# Pull requests are tested and built, never published.
 # Once, in the repository: Settings → Pages → Source → "GitHub Actions".
 #
 # Actions are pinned to a commit, so a moved tag cannot change what runs here
@@ -8,13 +9,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -35,10 +37,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -5,6 +5,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # A new major version can break the game in ways the tests do not see
+      # (Phaser draws everything), so those upgrades are done by hand.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       npm:
         patterns: ['*']
