@@ -1,0 +1,130 @@
+@import "@fontsource/pixelify-sans/700.css";
+@import "tailwindcss";
+
+/*
+ * VT323 is the interface font: clear at small sizes, where Pixelify Sans draws
+ * "5" like "S" and "C" like "O". Pixelify is kept for the title logo only.
+ */
+@font-face {
+  font-family: "DCT Pixel";
+  src: url("@fontsource/vt323/files/vt323-latin-400-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  size-adjust: 128%;
+}
+
+@theme {
+  --font-pixel: "DCT Pixel", ui-monospace, monospace;
+  --font-logo: "Pixelify Sans", ui-monospace, monospace;
+  --color-night: #15172f;
+  --color-panel: #232748;
+  --color-panel-2: #2d325c;
+  --color-edge: #555fa8;
+  --color-ink: #e8eafc;
+  --color-mute: #a3a9d6;
+  --color-gold: #ffd23f;
+  --color-good: #5ee08a;
+  --color-bad: #ff7a7a;
+  --color-sky: #6fd3ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  font-variant-ligatures: none;
+}
+
+@layer components {
+  .pixel-panel {
+    background: var(--color-panel);
+    border: 2px solid #0d0e1f;
+    border-radius: 6px;
+    box-shadow:
+      inset 0 0 0 2px var(--color-edge),
+      0 4px 0 rgb(0 0 0 / 0.35);
+  }
+  .card {
+    background: var(--color-panel-2);
+    border: 2px solid #171a35;
+    border-radius: 5px;
+    padding: 0.6rem 0.7rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 2px solid #0d0e1f;
+    border-radius: 4px;
+    background: #4953a6;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.25),
+      inset 0 -3px 0 rgb(0 0 0 / 0.3);
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
+    line-height: 1.15;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.18);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    background: #3a3f66;
+    color: #8d92b8;
+  }
+  .btn-gold {
+    background: #e0a100;
+    color: #1c1600;
+  }
+  .btn-good {
+    background: #1f9d55;
+  }
+  .btn-bad {
+    background: #b83a4b;
+  }
+  .btn-quiet {
+    background: #33386a;
+  }
+  .input {
+    width: 100%;
+    background: #12142a;
+    border: 2px solid #4c56a0;
+    border-radius: 4px;
+    padding: 0.45rem 0.6rem;
+    outline: none;
+  }
+  .input:focus {
+    border-color: var(--color-gold);
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #555fa8 transparent;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+.slide-in {
+  animation: slide-in 0.2s ease-out;
+}
